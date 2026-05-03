@@ -1,0 +1,99 @@
+{
+  "info": {
+    "_postman_id": "be8a3f16-1d5f-4a42-aec9-8e8e8c3c2ecd",
+    "name": "GROQ Image-to-EPICs Backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Collection to validate the backend endpoints for the GROQ Image-to-EPICs Converter project."
+  },
+  "item": [
+    {
+      "name": "Backend Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "health"]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {", 
+              "  pm.response.to.have.status(200);", 
+              "});", 
+              "pm.test('Response should be JSON', function () {", 
+              "  pm.response.to.be.json;", 
+              "});", 
+              "pm.test('Status property should be ok', function () {", 
+              "  const jsonData = pm.response.json();", 
+              "  pm.expect(jsonData.status).to.eql('ok');", 
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Generate EPICs from Image",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "image",
+              "type": "file",
+              "src": "{{sample_image}}"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/generate-epics",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "generate-epics"]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {", 
+              "  pm.response.to.have.status(200);", 
+              "});", 
+              "pm.test('Response should contain sessionId', function () {", 
+              "  const jsonData = pm.response.json();", 
+              "  pm.expect(jsonData.sessionId).to.be.a('string');", 
+              "});", 
+              "pm.test('Response should contain epics array', function () {", 
+              "  const jsonData = pm.response.json();", 
+              "  pm.expect(jsonData.epics).to.be.an('array');", 
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    },
+    {
+      "key": "sample_image",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
